@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ARTAVIQ | طراحی و توسعه وب‌سایت</title>
+
+    <meta name="description" content="ARTAVIQ؛ طراحی و توسعه وب‌سایت‌های مدرن، حرفه‌ای و اختصاصی برای کسب‌وکارها.">
+
+    <style>
+        :root {
+            --bg: #080b09;
+            --surface: #101611;
+            --surface-light: #17221a;
+            --green: #45f078;
+            --green-dark: #28c85a;
+            --white: #ffffff;
+            --gray: #aab8ad;
+            --border: rgba(69, 240, 120, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--white);
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 11, 9, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .logo {
+            color: var(--white);
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--green);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        nav a {
+            color: var(--gray);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--green);
+        }
+
+        .header-button {
+            background: var(--green);
+            color: #08100a;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .header-button:hover,
+        .main-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-3px);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 610px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--green);
+            filter: blur(180px);
+            opacity: 0.12;
+            left: -120px;
+            top: 80px;
+        }
+
+        .hero-content {
+            max-width: 760px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: var(--green);
+            border: 1px solid var(--border);
+            background: rgba(69, 240, 120, 0.06);
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: clamp(34px, 6vw, 62px);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--green);
+        }
+
+        .hero p {
+            color: var(--gray);
+            font-size: 16px;
+            max-width: 620px;
+            margin-bottom: 32px;
+        }
+
+        .main-button {
+            display: inline-block;
+            background: var(--green);
+            color: #08100a;
+            padding: 14px 28px;
+            border-radius: 9px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .secondary-button {
+            display: inline-block;
+            color: var(--white);
+            border: 1px solid var(--border);
+            padding: 13px 25px;
+            border-radius: 9px;
+            margin-right: 10px;
+            transition: 0.3s;
+        }
+
+        .secondary-button:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 90px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            margin-top: 12px;
+        }
+
+        /* SERVICES */
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--green);
+        }
+
+        .service-icon {
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* PORTFOLIO */
+
+        .portfolio {
+            background: #0b100c;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .portfolio-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--green);
+        }
+
+        .portfolio-image {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #17291b, #0d120e);
+            color: var(--green);
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .portfolio-info {
+            padding: 22px;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .demo-label {
+            display: inline-block;
+            color: var(--green);
+            background: rgba(69, 240, 120, 0.08);
+            border-radius: 5px;
+            padding: 3px 9px;
+            font-size: 11px;
+            margin-top: 13px;
+        }
+
+        /* ABOUT */
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: var(--gray);
+            margin-top: 18px;
+        }
+
+        .about-highlight {
+            color: var(--green);
+        }
+
+        /* CONTACT */
+
+        .contact {
+            padding-top: 40px;
+        }
+
+        .contact-box {
+            text-align: center;
+            padding: 65px 25px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(69, 240, 120, 0.12),
+                    transparent 65%
+                ),
+                var(--surface);
+        }
+
+        .contact-box h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .contact-box h2 span {
+            color: var(--green);
+        }
+
+        .contact-box p {
+            color: var(--gray);
+            margin-bottom: 28px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            background: var(--green);
+            color: #08100a;
+            padding: 13px 28px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contact-button:hover {
+            background: var(--green-dark);
+            transform: translateY(-3px);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .contact-links a {
+            color: var(--green);
+            border: 1px solid var(--border);
+            padding: 9px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: var(--green);
+            color: #08100a;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 25px 0;
+            text-align: center;
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--green);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 800px) {
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                gap: 13px;
+            }
+
+            nav a {
+                font-size: 12px;
+            }
+
+            .header-button {
+                display: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .navbar {
+                flex-direction: column;
+                justify-content: center;
+                padding: 15px 0;
+                gap: 12px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                min-height: 540px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading h2,
+            .contact-box h2 {
+                font-size: 25px;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .secondary-button {
+                margin: 12px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                ARTA<span>VIQ</span>
+            </a>
+
+            <nav>
+                <a href="#home">خانه</a>
+                <a href="#services">خدمات</a>
+                <a href="#portfolio">نمونه‌کارها</a>
+                <a href="#about">درباره ما</a>
+                <a href="#contact">تماس با ما</a>
+            </nav>
+
+            <a href="#contact" class="header-button">
+                شروع همکاری
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <div class="container">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    BUILDING THE DIGITAL FUTURE
+                </span>
+
+                <h1>
+                    ما آینده دیجیتال
+                    <span>کسب‌وکار شما</span>
+                    را می‌سازیم.
+                </h1>
+
+                <p>
+                    در ARTAVIQ با طراحی وب‌سایت‌های مدرن،
+                    خلاقانه و حرفه‌ای به کسب‌وکارها کمک می‌کنیم
+                    تا در دنیای دیجیتال متفاوت دیده شوند.
+                </p>
+
+                <a href="#contact" class="main-button">
+                    شروع یک پروژه
+                </a>
+
+                <a href="#portfolio" class="secondary-button">
+                    مشاهده نمونه‌کارها
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- SERVICES -->
+
+    <section id="services">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>WHAT WE DO</span>
+                <h2>خدمات ما</h2>
+                <p>
+                    راهکارهای دیجیتال برای رشد کسب‌وکار شما
+                </p>
+            </div>
+
+            <div class="services-grid">
+
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>طراحی سایت شرکتی</h3>
+                    <p>
+                        طراحی وب‌سایت حرفه‌ای برای معرفی
+                        برند، خدمات و اعتبار کسب‌وکار شما.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">◈</div>
+                    <h3>طراحی فروشگاه اینترنتی</h3>
+                    <p>
+                        ساخت فروشگاه آنلاین برای معرفی،
+                        مدیریت و فروش محصولات شما.
+                    </p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">⌘</div>
+                    <h3>طراحی اختصاصی</h3>
+                    <p>
+                        توسعه وب‌سایت متناسب با ایده،
+                        نیاز و هویت بصری برند شما.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PORTFOLIO -->
+
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+
+            <div class="section-heading">
+                <span>OUR WORK</span>
+                <h2>نمونه‌کارهای ما</h2>
+                <p>
+                    چند نمونه از سبک طراحی و توانایی‌های ARTAVIQ
+                </p>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        STORE
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>فروشگاه اینترنتی</h3>
+                        <p>
+                            طراحی فروشگاه آنلاین مدرن و کاربرپسند.
+                        </p>
+                        <span class="demo-label">پروژه نمایشی</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        BUSINESS
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>وب‌سایت شرکتی</h3>
+                        <p>
+                            طراحی سایت برای معرفی خدمات و برند.
+                        </p>
+                        <span class="demo-label">پروژه نمایشی</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        RESTAURANT
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>وب‌سایت رستوران</h3>
+                        <p>
+                            طراحی سایت جذاب برای معرفی منو و خدمات.
+                        </p>
+                        <span class="demo-label">پروژه نمایشی</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+        <div class="container">
+
+            <div class="about-content">
+
+                <div class="section-heading">
+                    <span>ABOUT ARTAVIQ</span>
+                    <h2>درباره ARTAVIQ</h2>
+                </div>
+
+                <p>
+                    ARTAVIQ با هدف ساخت تجربه‌های دیجیتال
+                    متفاوت شکل گرفته است.
+                    ما باور داریم که یک وب‌سایت فقط یک صفحه
+                    اینترنتی نیست؛ بلکه بخشی از هویت و اعتبار
+                    هر کسب‌وکار است.
+                </p>
+
+                <p>
+                    تمرکز ما بر طراحی مدرن، تجربه کاربری مناسب
+                    و ساخت وب‌سایت‌هایی است که به رشد برندها
+                    کمک می‌کنند.
+                </p>
+
+                <p class="about-highlight">
+                    طراحی متفاوت، تجربه‌ای ماندگار.
+                </p>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+        <div class="container">
+
+            <div class="contact-box">
+
+                <h2>
+                    آماده شروع یک
+                    <span>همکاری جدید</span>
+                    هستید؟
+                </h2>
+
+                <p>
+                    درباره ایده و پروژه خود با ما صحبت کنید.
+                </p>
+
+                <a href="mailto:artaviq8@gmail.com"
+                   class="contact-button">
+                    ارتباط با ARTAVIQ
+                </a>
+
+                <div class="contact-links">
+
+                    <a href="https://instagram.com/artaviq8"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        اینستاگرام
+                    </a>
+
+                    <a href="https://t.me/ARTAVIQ"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        تلگرام
+                    </a>
+
+                    <a href="https://rubika.ir/ARTAVIQ"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        روبیکا
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <div class="container">
+            © 2026 تمام حقوق برای
+            <span>ARTAVIQ</span>
+            محفوظ است.
+        </div>
+    </footer>
+
+</body>
+</html>
